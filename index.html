@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>일산 폐의약품 수거함 찾기</title>
+<meta name="description" content="일산동구와 일산서구의 폐의약품 수거 약국과 행정복지센터를 지도에서 찾아보세요.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light;--g:#2e7d32;--gl:#e8f5e9;--ink:#1a2130;--sub:#566072;--line:#d6dae1;--nav:calc(68px + env(safe-area-inset-bottom))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,sans-serif;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:var(--nav)}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+svg{flex:none;display:block}.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #1b66d2;outline-offset:2px}
+
+.top{padding:calc(18px + env(safe-area-inset-top)) 20px 16px}
+.gu{position:relative;display:inline-flex;align-items:center;gap:6px;color:var(--g);font-weight:600;min-height:44px}
+.gu select{appearance:none;border:0;background:none;font-weight:600;color:var(--g);padding:10px 22px 10px 0;margin-right:-18px}
+.gu .c{pointer-events:none}
+h1{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.top>p{color:var(--sub);margin-top:4px}
+.badge{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:8px;background:var(--gl);color:var(--g);font-weight:600;font-size:15px}
+.search{display:flex;align-items:center;margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding-left:14px;color:var(--sub)}
+.search:focus-within{border-color:var(--g)}
+.search input{flex:1;height:52px;border:0;background:none;padding:0 10px;color:var(--ink);outline:0;-webkit-appearance:none}
+.search button{width:52px;height:52px;display:grid;place-items:center;border:0;background:none;border-radius:12px}
+.search button[aria-expanded=true]{color:var(--g)}
+#more{margin-top:10px;display:flex;align-items:center;gap:10px}
+#more select{flex:1;height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0 12px}
+.chips{display:flex;gap:8px;margin:12px -20px 0;padding:2px 20px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-weight:500}
+.chips [aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+
+#mapbox{position:relative;height:clamp(280px,38vh,430px);background:#eef1ee;border-top:1px solid var(--line);z-index:0}
+#map{position:absolute;inset:0;overflow:hidden}
+.ctl{position:absolute;z-index:3;right:16px;top:16px;display:grid;gap:14px}
+.ctl div,.ctl>button{background:#fff;border-radius:10px;box-shadow:0 2px 8px #0003;overflow:hidden}
+.ctl button{display:grid;place-items:center;width:46px;height:46px;border:0;background:#fff}
+.ctl div button+button{border-top:1px solid var(--line)}
+.ctl [aria-pressed=true]{color:var(--g)}
+#msg{position:absolute;z-index:3;left:16px;top:16px;max-width:calc(100% - 100px);background:#1a2130;color:#fff;border-radius:10px;padding:9px 14px;font-size:14px}
+.pin{position:relative;display:flex;align-items:flex-end;margin-left:-19px;border:0;background:none;padding:0;text-align:left;white-space:nowrap}
+.pin svg{position:relative;z-index:1}
+.pin span{margin:0 0 8px -19px;padding:6px 12px 6px 25px;border-radius:10px;background:#fff;box-shadow:0 2px 8px #0003;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}
+.pin small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+.me{width:44px;height:44px;border-radius:50%;background:#2f7cf633;display:grid;place-items:center}
+.me::after{content:"";width:20px;height:20px;border-radius:50%;background:#2f7cf6;border:3px solid #fff}
+
+#sheet{position:relative;z-index:1;background:#fff;border-radius:20px 20px 0 0;margin-top:-20px;padding:0 20px 28px;box-shadow:0 -4px 14px #0000001a}
+#grab{display:block;width:100%;height:32px;border:0;background:none}
+#grab::before{content:"";display:block;width:52px;height:5px;border-radius:3px;background:#d9dce2;margin:auto}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.lh select{border:0;background:#fff;min-height:44px;color:var(--sub)}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#list li{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
+.r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px}
+h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.t{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.t b{padding:4px 10px;border-radius:14px;background:var(--gl);color:var(--g);font-weight:600}
+.a{display:flex;gap:6px;margin-top:6px;color:var(--sub);font-size:15px}.a svg{margin-top:2px}
+.tel{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--g);font-size:15px;font-weight:500}
+.b{display:flex;gap:8px;margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:15px;font-weight:600}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}
+#next{width:100%;margin-top:14px}
+#none{padding:28px 0;color:var(--sub)}#none .btn{margin-top:12px;color:var(--ink)}
+.f{margin-top:22px;font-size:14px;color:var(--sub)}.f p+p{margin-top:6px}.f a{text-decoration:underline}
+
+#guide{padding:calc(24px + env(safe-area-inset-top)) 20px 32px}
+#guide h1{margin-bottom:18px}
+#guide ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#guide li{display:flex;gap:14px;border:1.5px solid var(--line);border-radius:12px;padding:18px}
+#guide li>svg{color:var(--g);margin-top:1px}#guide li p{margin-top:4px;color:var(--sub)}
+#guide li.no>svg{color:#c62828}
+
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;height:67px;display:grid;place-content:center;justify-items:center;gap:4px;font-size:13px;color:var(--sub)}
+nav [aria-current]{color:var(--g);font-weight:700}
+
+dialog{border:0;border-radius:18px;padding:22px 20px;width:min(440px,calc(100% - 32px));max-height:80vh;color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog section+section{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+dialog .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+dialog .btn{white-space:nowrap;padding:0 8px}dialog .n{margin-top:10px;font-size:14px;color:var(--sub)}
+#x{width:100%;margin-top:18px}
+
+body[data-tab=map] .top>p,body[data-tab=map] .badge,body[data-tab=map] h1,body[data-tab=map] .gu,body[data-tab=map] #sheet{display:none}
+body[data-tab=map] #mapbox{height:calc(100dvh - var(--nav) - 152px - env(safe-area-inset-top))}
+body[data-tab=map] .search{margin-top:0}
+body[data-tab=saved] .top,body[data-tab=saved] #mapbox{display:none}
+body[data-tab=saved] #sheet{margin:0;padding-top:calc(8px + env(safe-area-inset-top));box-shadow:none}
+body[data-tab=saved] #grab{visibility:hidden}
+body[data-tab=guide] :is(.top,#mapbox,#sheet){display:none}
+body:not([data-tab=guide]) #guide{display:none}
+@media(min-width:900px){
+body{display:grid;grid-template-columns:480px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh;align-items:start}
+.top,#sheet,#guide{grid-column:1}#sheet{margin:0;box-shadow:none}#grab{display:none}
+body #mapbox,body[data-tab] #mapbox{display:block;grid-column:2;grid-row:1/3;position:sticky;top:0;height:100vh;border:0;border-left:1px solid var(--line)}
+body[data-tab=saved] #sheet,body[data-tab=guide] #guide{grid-row:1}
+nav{right:auto;width:480px;border-right:1px solid var(--line)}nav [href="#map"]{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body data-tab="home">
+<header class="top">
+<div class="gu"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg><select id="gu" aria-label="구 선택"><option value="">고양시 일산 전체</option><option value="일산동구">고양시 일산동구</option><option value="일산서구">고양시 일산서구</option></select><svg class="c" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M1 3h10L6 9z"/></svg></div>
+<h1>일산 폐의약품 수거함 찾기</h1>
+<p>가까운 수거함을 찾아서 안전하게 배출하세요</p>
+<span class="badge" id="badge">일산 수거 장소 129곳</span>
+<div class="search"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 5 5"/></svg><input id="q" type="search" placeholder="동 이름, 약국, 주민센터 검색" aria-label="동 이름, 약국, 주민센터 검색" autocomplete="off"><button id="flt" type="button" aria-label="동 고르기" aria-expanded="false" aria-controls="more"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="M3 6h9m5 0h4M3 12h3m5 0h10M3 18h9m5 0h4"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="8.5" cy="12" r="2.3"/><circle cx="14.5" cy="18" r="2.3"/></svg></button></div>
+<div id="more" hidden><select id="dong" aria-label="동 선택"></select></div>
+<div class="chips" id="chips" role="group" aria-label="장소 종류"></div>
+</header>
+<section id="mapbox" aria-label="수거함 지도"><div id="map"></div>
+<div class="ctl"><button id="me" type="button" aria-label="내 위치에서 찾기"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+<div><button id="in" type="button" aria-label="지도 확대"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><button id="out" type="button" aria-label="지도 축소"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div>
+<button id="sky" type="button" aria-label="위성 사진으로 보기" aria-pressed="false"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></button></div>
+<p id="msg" role="status">지도를 불러오는 중이에요</p></section>
+<main id="sheet"><button id="grab" type="button" aria-label="목록 크게 보기"></button>
+<div class="lh"><h2 id="n" aria-live="polite"></h2><select id="sort" aria-label="정렬"><option value="name">이름순</option><option value="near">거리순</option></select></div>
+<ul id="list"></ul><button id="next" class="btn" type="button">더 보기</button>
+<div id="none" hidden><p id="nt"></p><button id="reset" class="btn" type="button">조건 모두 지우기</button></div>
+<div class="f"><p>문을 닫았거나 수거를 그만둔 곳이 있을 수 있어요. 가기 전에 전화로 확인하세요.</p><p>거리와 도보 시간은 직선거리로 어림한 값이에요.</p><p>자료: 공공데이터포털 <a href="https://www.data.go.kr/data/15077990/fileData.do" target="_blank" rel="noopener">경기도 고양시_폐의약품 수거함 현황</a> (2026년 8월 5일 기준). 고양시 공식 사이트가 아니에요.</p></div></main>
+<section id="guide"><h1>배출 가이드</h1><ul>
+<li><svg class="i" width="28" height="28" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m9.2 9.2 5.6 5.6"/></svg><div><h3>알약, 캡슐, 조제약</h3><p>포장을 뜯지 말고 그대로 수거함에 넣어요.</p></div></li>
+<li><svg class="i" width="28" height="28" viewBox="0 0 24 24"><path d="M9 3h6v4H9zM8 7h8l1 4v10H7V11zM7 14h10"/></svg><div><h3>물약, 시럽, 연고</h3><p>새지 않게 뚜껑을 꼭 닫고 용기째 넣어요. 우체통에는 넣지 마세요.</p></div></li>
+<li><svg class="i" width="28" height="28" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg><div><h3>약 봉투</h3><p>이름, 병원 이름 같은 개인정보는 떼거나 지운 뒤 버려요.</p></div></li>
+<li class="no"><svg class="i" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg><div><h3>싱크대와 종량제봉투는 안 돼요</h3><p>약 성분이 하천과 땅으로 흘러 들어갈 수 있어요.</p></div></li></ul>
+<div class="f"><p>약 종류별 방법은 서울시 안내를 참고했어요. 고양시 기준은 조금 다를 수 있으니 수거함에 적힌 안내를 먼저 따라주세요.</p><p>수거함 자료 문의: 고양시 자원순환과 <a href="tel:031-8075-3336">031-8075-3336</a></p></div></section>
+<nav aria-label="메뉴">
+<a href="#home"><svg class="i" width="27" height="27" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>홈</a>
+<a href="#map"><svg class="i" width="27" height="27" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>수거함 지도</a>
+<a href="#guide"><svg class="i" width="27" height="27" viewBox="0 0 24 24"><path d="M5 3h14v18H7a2 2 0 0 1-2-2zM5 19a2 2 0 0 1 2-2h12M9 7h6"/></svg>배출 가이드</a>
+<a href="#saved"><svg class="i" width="27" height="27" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.700l6.200-.9z"/></svg>즐겨찾기</a></nav>
+<dialog id="dlg" aria-label="장소 상세"><div id="body"></div><button id="x" class="btn" type="button">닫기</button></dialog>
+<script src="config.js"></script>
+<script>
+{
+const S=`가은약국|031-923-6039|탄중로233번길 25, 양우프라자 105호 (탄현동)
+건강한약국|031-916-8645|일산로 526, 진송빌딩 1층 (일산동)
+광장약국|031-918-2515|중앙로 1437, 화성프라자 411호 (주엽동)
+늘봄약국|031-994-1433|중앙로 1557, 삼운트루아오피스텔 202호일부 (대화동)
+다나을약국|031-911-7151|중앙로 1426, 일송노블레스 409호 (주엽동)
+다정약국|031-977-4913|일청로 15-1, 1층 (일산동)
+단비약국|031-916-3470|대산로 162, 상가동 102호 (주엽동, 문촌마을)
+대지약국|031-925-1229|대산로 55, 동신상가동 104호 (주엽동, 강선마을4단지)
+대화마을약국|031-917-4422|송포로 35, 대륙종합상가 117호 (대화동)
+두드림약국|031-911-8282|대화1로 76, 연세프라자 1층 108호 (대화동)
+두리약국|031-925-7582|일현로 53, 메디누리 111호 (탄현동)
+드림약국|031-912-0308|강선로 59, 동신파크 110~112호 (주엽동)
+라라약국|031-912-6104|중앙로 1493, 애비뉴 상가 2층 2001-2호 (주엽동)
+메디빌사랑약국|031-913-7575|중앙로 1426, 일송노블레스 603-1호 (주엽동)
+메디팜세진약국|031-917-5924|일현로 123, 105동 106호 외1필지 (탄현동, 휴엔코아)
+모두의약국|070-7579-5085|일산로 576, 대성프라자 106호 (일산동)
+밝은온누리약국|031-925-7505|가좌3로 29, 1층 일부 (가좌동)
+사과나무약국|031-912-5522|중앙로 1573, 킨텍스프라자 107호 (대화동)
+사랑약국|031-922-2646|후곡로 19, 평화프라자 304호 (일산동)
+삼육오행운약국|031-975-2511|일중로 46, 1층 6호 (일산동)
+새봄약국|031-925-7890|일현로 140, 큰마을상가 101,102호 (탄현동, 큰마을대림현대아파트)
+새사랑약국|031-919-7948|중앙로 1416, 한사랑빌딩 201-1호 (주엽동)
+새은혜약국|031-977-3113|원일로 81, 해동빌딩 1층 (일산동)
+세진약국|070-4132-5924|산현로 15, 3층 (탄현동)
+스마일약국|031-925-7036|호수로 817, 레이킨스몰 2층 242호 (대화동)
+스마트약국|031-919-0510|하이파크2로 40, 102호 (덕이동, 금문프라자)
+애플약국|031-923-0992|킨텍스로 217-23, 일산더샵 그라비스타 102-10호
+약손약국|031-977-9745|고봉로 291, 에이스스타디움302-1 (일산동)
+에이스약국|031-913-2999|탄중로 514, 상가동 1층101호 (일산동, 에이스10차아파트)
+연세약국|031-915-0425|중앙로 1371, 뉴서울상가1층61,62호 (주엽동)
+열린큰사랑약국|031-975-0401|고양대로675번길 32
+예닮약국|031-915-4773|후곡로 22, 신일 상가 105,106호 (일산동)
+온누리열린약국|031-921-8141|산현로 7, 풍성프라자 102,103호 (탄현동)
+우리봄약국|031-925-3816|하이파크3로78번길 1, 리더스프라자 107호 (덕이동)
+우리팜약국|031-925-7007|일현로 47, 예일큰프라자 108호 (탄현동)
+우진온누리약국|031-914-4126|일산로 580, 정발 상가 105호 (일산동)
+원약국|070-4156-7861|호수로 817, 2층 264호 (대화동)
+은성약국|031-917-8410|고양대로 732, 대진빌딩 101호
+인제조은약국|031-915-2400|호수로856번길 73-2, 1층 지층 (대화동)
+일산큰사랑약국|031-919-2728|일산로 676, 1층 (대화동)
+제니스온누리약국|031-918-7119|일현로 97-11, 158-A호 (탄현동, 두산위브더제니스)
+지성약국|031-917-2230|중앙로 1419, 정도프라자 102호 (주엽동)
+큰믿음약국|031-921-6622|호수로856번길 73-4 (대화동)
+탄현약국|070-8822-0160|일현로 97-11, 1층 112호 (탄현동, 일산 위브더제니스)
+푸른약국|031-914-1558|중앙로 1456, 서현프라자 120호 (주엽동)
+풍림온누리약국|031-922-1809|현중로 8, 단지내상가 114호 (탄현동, 탄현마을16단지)
+하늘샘약국|031-925-0733|덕이로 8, 아이산산후조리원 지층 일부 (덕이동)
+한나약국|031-915-7501|중앙로 1406, 한솔코아 106호 (주엽동)
+한사랑약국|031-922-8666|중앙로 1416, 한사랑빌딩 703호 (주엽동)
+행복약국|031-915-7717|일산로 538, 103호 (일산동)
+화성삼층약국|031-918-0533|중앙로 1437, 화성프라자 309호 (주엽동)
+후곡수약국|031-918-0957|일산로 547, 일신조합상가 102호 (일산동)
+일산1동 행정복지센터|031-8075-7716|원일로 55
+일산2동 행정복지센터|031-8075-7736|고봉로 283
+일산3동 행정복지센터|031-8075-7763|강선로 158
+탄현1동 행정복지센터|031-8075-7793|홀트로 36
+탄현2동 행정복지센터|031-8075-7533|탄현로 120
+주엽1동 행정복지센터|031-8075-7822|강성로 109
+주엽2동 행정복지센터|031-8075-7852|주엽로 178
+대화동 행정복지센터|031-8075-7883|일산로 668
+송포동 행정복지센터|031-8075-7912|대화로 143
+덕이동 행정복지센터|031-8075-7945|덕이로 50-7
+가좌동 행정복지센터|031-8075-7562|송산로374번길 7, 2층`;
+const D=`가까운약국|031-901-7939|강송로 49, 윈스턴파크아이 102호 (백석동)
+나무온누리약국|031-977-9760|중산로 105, 107호 (중산동, 현해프라자)
+다온약국|031-963-8930|위시티로 32, 위시티스퀘어 104호
+다인파랑새약국|031-905-0035|강송로 49, 윈스턴파크아이 103,104호 (백석동)
+두레온누리약국|031-908-3875|중앙로 1080, 남정골드프라자 201호(일부)
+뜨란약국|031-902-8975|숲속마을1로 71, 샘터17빌딩 109호 (풍동)
+마트약국|031-902-8485|중앙로 1124, 이마트 2층 (백석동)
+메디칼참사랑온누리약국|031-976-8341|탄중로 316, 솔샘프라자 103호 (중산동)
+백석은혜약국|031-908-4573|일산로 46, 남정씨티프라자3차 311호 (백석동)
+벨라시타약국|031-849-5780|강송로 33, 벨라시타일산점 지하 A-B317호 (백석동, 일산요진와이시티)
+보람약국|031-919-8789|고봉로 20-5, 포오스프라자 5층 503호 (장항동)
+보리수약국|031-965-2126|동국로 30, 신성빌딩 101호 (식사동)
+봄약국|031-901-7896|장백로 56, 크리스탈빌딩 204호 (백석동)
+사랑플러스약국|031-902-0229|중앙로 1079, 1층 124호 (백석동)
+샘물약국|031-905-7429|일산로 240, 백마프라자 1층 (마두동)
+샘터온누리약국|031-976-3105|하늘마을1로 2, 풍산프라자 107호 (중산동)
+생생온누리약국|031-902-4938|정발산로 43-20, 센트럴프라자 118,119호 (장항동)
+시티약국|031-905-5599|중앙로 1189, 104호 (장항동)
+신도시약국|031-907-6262|강송로74번길 8-18, 1층 (백석동)
+아름다운약국|031-976-9537|중산로 253, 상가동 106, 107호 (중산동, 중산마을2단지)
+양지약국|031-977-6190|탄중로 426, 중산경남동신APT내상가1층106호 (중산동)
+연세서울병원|031-907-9920|중앙로 1200 삼희골드프라자 5층
+예지약국|031-901-8188|중앙로 1048, 일산르메이에르프라자 143호
+온누리시민약국|031-901-1091|중앙로 1228, KT빌딩내 1층 (마두동)
+온누리우성약국|031-901-7575|백석로 105, 우성종합상가109호 (백석동, 백송마을3단지)
+온누리은하수약국|031-901-9007|강촌로 157, 서울코아 303호 (마두동)
+온누리흰돌약국|031-902-3597|장백로 59, 주공임대상가106호 (백석동, 흰돌마을4단지)
+올림픽약국|031-906-0445|중앙로 1182, 일산올림픽스포츠센터 B102-5호 (마두동)
+우성약국|031-969-3355|동국로 48, 일산송보빌딩 1층 (식사동)
+위시티사랑약국|031-969-4085|위시티2로 11번길 31, 스타타워120호
+위시티우리약국|031-964-1158|위시티4로 46, 위시티 일산자이2단지상가 106호 (식사동)
+유승약국|070-8860-3657|일산로 452, 일산프라자 105호 (정발산동)
+은약국|031-902-1512|정발산로 38, 장항이스턴시티 306-2호 3층 (장항동)
+인정약국|031-905-9050|정발산로196번길 7-25 (마두동)
+일산그린약국|031-975-2475|고양대로 739, 203호 (중산동, 주은프라자)
+일산사랑약국|031-903-8806|일산로 211, 고양정형외과 2층일부 (마두동)
+정다운약국|031-906-4946|일산로 213, 두성코아빌딩 106,107호 (마두동)
+정발산약국|031-904-8227|정발산로 38, 장항동이스턴시티 1층, 115호 (장항동)
+제일약국|031-904-3158|일산로 214, 화성프라자 1층 101호 (마두동)
+제일편한약국|031-901-8006|장백로 178, 뉴욕프라자 106호 (장항동)
+중앙약국|031-905-0357|강송로 49, 윈스턴파크1차 107호 (백석동)
+진영약국|031-904-3753|강석로 115, 장항빌딩 102호 (마두동)
+청구약국|031-904-5882|노루목로 107, 청구APT상가111호 (장항동, 호수마을5단지)
+크린팜대학약국|031-962-4763|동국로 24 (식사동)
+풍동약국|031-906-8111|숲속마을로 40, 1층 (풍동, 유진프라자)
+풍동태평양약국|031-905-7985|숲속마을1로 76, 힘찬프라자 102.103호 (풍동)
+프라임약국|070-7752-7965|고봉로 32-6, 엔트리원프라자 102호 (장항동)
+하얀약국|031-976-2758|고봉로 270 (중산동)
+한결온누리약국|031-902-0526|강송로 169, 한주프라자 102호 (마두동)
+해봄약국|031-907-3621|숲속마을1로 29-30, 라고크리닉 106호 (풍동)
+햇빛약국|031-975-1313|중산로 247, 중산프라자 103호 (중산동)
+행복온누리약국|031-978-7496|위시티로 81, 풍산트윈시티 107호 (식사동)
+행복한약국|031-908-7733|강송로73번길 7-19, 1층 (백석동)
+호정약국|031-975-7589|성석로 30, 101호 (중산동)
+식사동 행정복지센터|031-8075-6709|위시티2로11번길 22-21
+중산1동 행정복지센터|031-8075-6732|중산로 224
+중산2동 행정복지센터|031-8075-6522|하늘마을1로 2, 6층
+정발산동 행정복지센터|031-8075-6762|일산로 422
+풍산동 행정복지센터|031-8075-6782|숲속마을1로 36
+백석1동 행정복지센터|031-8075-6812|일산로 145
+백석2동 행정복지센터|031-8075-6842|장백로 72
+마두1동 행정복지센터|031-8075-6873|일산로 218
+마두2동 행정복지센터|031-8075-6892|강송로 166
+장항1동 행정복지센터|031-8075-6912|장항로225번길 72
+장항2동 행정복지센터|031-8075-6941|노루목로 114
+고봉동 행정복지센터|031-8075-6953|성현로 397-18`;
+const NO='동 표기 없음',$=i=>document.getElementById(i);
+const parse=(t,gu)=>t.split('\n').map(l=>{
+  const [name,tel,addr]=l.split('|'),center=name.endsWith('행정복지센터');
+  const dong=center?name.split(' ')[0].replace(/\d동$/,'동'):(addr.match(/\(([가-힣]+동)[,)]/)||[,NO])[1];
+  const road=(addr.match(/^\S+?(?: \d+번길)? \d+(?:-\d+)?/)||[addr])[0].replace(/ (\d+번길)/,'$1');
+  const kind=center?'행정복지센터':name.endsWith('병원')?'병원':'약국';
+  return {name,tel,addr,gu,dong,kind,id:gu+' '+road,key:(name+gu+addr+dong+(center?'주민센터동사무소':'')).replace(/\s/g,'').toLowerCase()};
+});
+const P=[...parse(S,'일산서구'),...parse(D,'일산동구')].sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+let kind='',tab='home',page=20,here=null,shown=[],map,cluster,meDot,timer,labels=[];
+const pos=new Map(),pin=new Map(),spot=p=>pos.get(p.id);
+let fav;try{fav=new Set(JSON.parse(localStorage.getItem('fav')||'[]'))}catch{fav=new Set()}
+const fk=p=>p.name+'|'+p.id;
+const say=(m,ms=4000)=>{clearTimeout(timer);$('msg').textContent=m;$('msg').hidden=!m;if(m&&ms)timer=setTimeout(()=>$('msg').hidden=true,ms)};
+const far=p=>{const s=spot(p);if(!s||!here)return Infinity;const k=Math.PI/180,a=here.lat*k,b=s.getLat()*k,x=Math.sin((b-a)/2)**2+Math.cos(a)*Math.cos(b)*Math.sin((s.getLng()-here.lng)*k/2)**2;return 12742000*Math.asin(Math.sqrt(x))};
+const dist=m=>m<995?Math.max(10,Math.round(m/10)*10)+'m':(m/1000).toFixed(1)+'km';
+const away=(p,walk)=>{const m=far(p);return m<Infinity?dist(m)+(walk&&m<4000?` • 도보 ${Math.max(1,Math.round(m/75))}분`:''):''};
+const go=p=>{const s=spot(p);return s?`https://map.kakao.com/link/to/${encodeURIComponent(p.name)},${s.getLat()},${s.getLng()}`:`https://map.kakao.com/link/search/${encodeURIComponent('고양시 '+p.id)}`};
+const PILL='<svg width="38" height="48" viewBox="0 0 38 48"><path d="M19 47C15 39 1 32 1 19a18 18 0 0 1 36 0c0 13-14 20-18 28z" fill="#43a047" stroke="#fff" stroke-width="2"/><g transform="rotate(-45 19 19)"><rect x="9" y="14" width="20" height="10" rx="5" fill="#fff"/><path d="M19 14v10" stroke="#43a047" stroke-width="2"/></g></svg>';
+const ARROW='<svg class="i" width="18" height="18" viewBox="0 0 24 24"><path d="M4 20v-7a4 4 0 0 1 4-4h12m-5-5 5 5-5 5"/></svg>';
+const PLACE='<svg class="i" width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>';
+const CALL='<svg class="i" width="17" height="17" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 2a12 12 0 0 0 5.500 5.500l2-2.500 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
+
+$('chips').innerHTML=['','약국','행정복지센터','병원'].map(k=>`<button type="button" data-k="${k}">${k||'전체'}</button>`).join('');
+function dongs(){
+  const keep=$('dong').value,l=[...new Set(P.filter(p=>!$('gu').value||p.gu===$('gu').value).map(p=>p.dong))].sort((a,b)=>(a===NO)-(b===NO)||a.localeCompare(b,'ko'));
+  $('dong').innerHTML='<option value="">모든 동</option>'+l.map(d=>`<option>${d}</option>`).join('');
+  $('dong').value=l.includes(keep)?keep:'';
+}
+function draw(){
+  const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),g=$('gu').value,d=$('dong').value;
+  shown=tab==='saved'?P.filter(p=>fav.has(fk(p))):P.filter(p=>(!g||p.gu===g)&&(!d||p.dong===d)&&(!kind||p.kind===kind)&&w.every(x=>p.key.includes(x)));
+  const near=here&&$('sort').value==='near';
+  if(near)shown.sort((a,b)=>far(a)-far(b));
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+  $('n').textContent=`${tab==='saved'?'즐겨찾기':near?'가까운 수거함 목록':'수거함 목록'} (${shown.length}곳)`;
+  if(here){const c=P.filter(p=>far(p)<=1000).length;$('badge').textContent=c?`내 주변 1km 수거함 ${c}곳`:'1km 안에는 수거함이 없어요'}
+  $('list').innerHTML=shown.slice(0,page).map(p=>{const i=P.indexOf(p),a=away(p,1);
+    return `<li><div class="r"><h3>${p.name}</h3><span class="t"><b>${p.kind}</b>${a}</span></div><p class="a">${PLACE}<span>${p.gu} ${p.addr}</span></p><div class="r"><a class="tel" href="tel:${p.tel}">${CALL}${p.tel}</a><div class="b"><a class="btn p" target="_blank" rel="noopener" href="${go(p)}">${ARROW}길찾기</a><button class="btn" type="button" data-i="${i}">상세보기</button></div></div></li>`}).join('');
+  $('next').hidden=shown.length<=page;$('none').hidden=shown.length>0;$('reset').hidden=tab==='saved';
+  $('nt').textContent=tab==='saved'?'아직 저장한 곳이 없어요. 상세보기에서 별표를 누르면 여기에 모여요.':'조건에 맞는 곳이 없어요. 검색어를 줄이거나 조건을 풀어보세요.';
+  pins();
+}
+function pins(){
+  if(!map)return;
+  cluster.clear();cluster.addMarkers([...new Set(shown.filter(spot).map(p=>p.id))].map(i=>pin.get(i)));label();
+}
+function label(){
+  labels.forEach(o=>o.setMap(null));labels=[];
+  if(!map||map.getLevel()>4)return;
+  const pr=map.getProjection(),W=$('map').clientWidth,H=$('map').clientHeight,box=[],seen=new Set();
+  for(const p of here?[...shown].sort((a,b)=>far(a)-far(b)):shown){
+    const s=spot(p);if(!s||seen.has(p.id))continue;seen.add(p.id);
+    const c=pr.containerPointFromCoords(s);if(c.x<0||c.y<0||c.x>W||c.y>H+48)continue;
+    const all=shown.filter(q=>q.id===p.id),name=p.name+(all.length>1?` 외 ${all.length-1}곳`:''),a=away(p);
+    const r=[c.x-20,c.y-50,c.x+32+name.length*14,c.y];
+    if(box.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]))continue;box.push(r);
+    const el=document.createElement('button');el.type='button';el.className='pin';el.innerHTML=`${PILL}<span>${name}${a?`<small>${a}</small>`:''}</span>`;el.onclick=()=>detail(all);
+    const o=new kakao.maps.CustomOverlay({position:s,content:el,xAnchor:0,yAnchor:1,zIndex:4,clickable:true});o.setMap(map);labels.push(o);
+  }
+}
+function fit(){
+  if(!map)return;const l=[...new Set(shown.map(spot).filter(Boolean))];if(!l.length)return;
+  if(l.length===1){map.setLevel(3);map.setCenter(l[0]);return}
+  const b=new kakao.maps.LatLngBounds();l.forEach(s=>b.extend(s));map.setBounds(b,70,40,40,40);
+}
+function detail(l){
+  $('body').innerHTML=l.map(p=>{const i=P.indexOf(p),f=fav.has(fk(p)),q=encodeURIComponent(`고양시 ${p.id}`);
+    return `<section><div class="r"><h3>${p.name}</h3><span class="t"><b>${p.kind}</b>${away(p,1)}</span></div><p class="a">${PLACE}<span>고양시 ${p.gu} ${p.addr}</span></p><p class="n">수거 여부와 운영시간은 전화로 확인하고 가세요.</p><div class="g"><a class="btn p" target="_blank" rel="noopener" href="${go(p)}">${ARROW}길찾기</a><a class="btn" href="tel:${p.tel}">${CALL}${p.tel}</a><button class="btn" type="button" data-f="${i}" aria-pressed="${f}">${f?'★ 저장됨':'☆ 즐겨찾기'}</button><button class="btn" type="button" data-m="${i}">지도에서 보기</button><button class="btn" type="button" data-c="${i}">주소 복사</button><a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버지도</a></div></section>`}).join('');
+  if(!$('dlg').open)$('dlg').showModal();
+}
+function upd(){page=20;draw();fit()}
+function route(){
+  const h=location.hash.slice(1);tab=['map','guide','saved'].includes(h)?h:'home';document.body.dataset.tab=tab;
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  page=20;draw();scrollTo(0,0);
+  if(map&&$('map').clientWidth){const c=map.getCenter();map.relayout();map.setCenter(c);label()}
+}
+function locate(){
+  if(!navigator.geolocation){say('이 브라우저에서는 위치를 쓸 수 없어요');$('sort').value='name';return}
+  say('현재 위치를 찾는 중이에요',0);
+  navigator.geolocation.getCurrentPosition(g=>{
+    here={lat:g.coords.latitude,lng:g.coords.longitude};$('sort').value='near';page=20;
+    if(map){const s=new kakao.maps.LatLng(here.lat,here.lng);meDot?.setMap(null);
+      meDot=new kakao.maps.CustomOverlay({position:s,content:'<div class="me" role="img" aria-label="내 위치"></div>',yAnchor:.5,zIndex:2});meDot.setMap(map);map.setLevel(4);map.setCenter(s)}
+    draw();say('가까운 순으로 정리했어요');
+  },()=>{if(!here)$('sort').value='name';say('위치 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요',6000)},{timeout:10000,maximumAge:60000});
+}
+function start(){
+  const K=kakao.maps;
+  map=new K.Map($('map'),{center:new K.LatLng(37.6625,126.7690),level:4});
+  const img=new K.MarkerImage('data:image/svg+xml,'+encodeURIComponent(PILL.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"')),new K.Size(38,48),{offset:new K.Point(19,48)});
+  cluster=new K.MarkerClusterer({map,averageCenter:true,minLevel:5,styles:[{width:'46px',height:'46px',background:'#2e7d32e6',border:'3px solid #fff',borderRadius:'50%',boxSizing:'border-box',boxShadow:'0 2px 8px #0004',color:'#fff',textAlign:'center',lineHeight:'40px',fontWeight:'700',fontSize:'16px'}]});
+  K.event.addListener(map,'idle',label);
+  const geo=new K.services.Geocoder(),todo=[...new Set(P.map(p=>p.id))],all=todo.length;let done=0,miss=0,bad=0;
+  const next=()=>{const i=todo.shift();if(!i)return;
+    geo.addressSearch('경기 고양시 '+i,(res,st)=>{
+      if(st===K.services.Status.OK){const s=new K.LatLng(res[0].y,res[0].x),l=P.filter(p=>p.id===i),m=new K.Marker({position:s,image:img,title:l.map(p=>p.name).join(', ')});
+        K.event.addListener(m,'click',()=>detail(l));pos.set(i,s);pin.set(i,m)}
+      else if(st===K.services.Status.ERROR)bad++;else{miss++;console.warn('주소를 찾지 못함:',i)}
+      if(++done===all){draw();if($('q').value||kind||$('gu').value||$('dong').value)fit();say(bad?'일부 위치를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요':miss?`주소 ${miss}곳은 지도에 표시하지 못했어요`:'',8000)}
+      else{say(`위치를 불러오는 중이에요 (${done}/${all})`,0);next()}
+    })};
+  for(let k=0;k<6;k++)next();
+}
+$('q').addEventListener('input',upd);$('gu').addEventListener('change',()=>{dongs();upd()});$('dong').addEventListener('change',upd);
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;upd()}});
+$('flt').addEventListener('click',()=>{$('more').hidden=!$('more').hidden;$('flt').setAttribute('aria-expanded',!$('more').hidden)});
+$('sort').addEventListener('change',()=>{page=20;$('sort').value==='near'&&!here?locate():draw()});
+$('next').addEventListener('click',()=>{page+=20;draw()});
+$('reset').addEventListener('click',()=>{$('q').value=$('gu').value=$('dong').value=kind='';dongs();upd()});
+$('grab').addEventListener('click',()=>$('sheet').scrollIntoView({behavior:'smooth'}));
+$('me').addEventListener('click',locate);
+$('in').addEventListener('click',()=>map?.setLevel(map.getLevel()-1));$('out').addEventListener('click',()=>map?.setLevel(map.getLevel()+1));
+$('sky').addEventListener('click',()=>{if(!map)return;const on=$('sky').getAttribute('aria-pressed')!=='true';$('sky').setAttribute('aria-pressed',on);map.setMapTypeId(kakao.maps.MapTypeId[on?'HYBRID':'ROADMAP'])});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)detail([P[b.dataset.i]])});
+$('x').addEventListener('click',()=>$('dlg').close());$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('body').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const {f,m,c}=b.dataset;
+  if(f){const k=fk(P[f]),on=!fav.has(k);on?fav.add(k):fav.delete(k);try{localStorage.setItem('fav',JSON.stringify([...fav]))}catch{}
+    b.textContent=on?'★ 저장됨':'☆ 즐겨찾기';b.setAttribute('aria-pressed',on);if(tab==='saved')draw()}
+  if(m){const s=spot(P[m]);if(!s){b.textContent='위치를 찾지 못했어요';return}
+    $('dlg').close();if(innerWidth<900&&tab!=='home'&&tab!=='map'){history.pushState(null,'','#map');route()}
+    if(!shown.includes(P[m])){$('q').value=$('gu').value=$('dong').value=kind='';dongs();draw()}
+    if(tab==='home'&&innerWidth<900)$('mapbox').scrollIntoView({behavior:'smooth',block:'center'});map.setLevel(3);map.setCenter(s)}
+  if(c){try{await navigator.clipboard.writeText(`고양시 ${P[c].gu} ${P[c].addr}`);b.textContent='복사했어요'}catch{b.textContent='복사하지 못했어요'}setTimeout(()=>b.textContent='주소 복사',1800)}
+});
+addEventListener('hashchange',route);
+dongs();route();
+const KEY=typeof KAKAO_JS_KEY==='string'?KAKAO_JS_KEY:'';
+if(!KEY)say('카카오 키를 찾지 못해 지도를 열 수 없어요. 아래 목록을 이용해 주세요',0);
+else{const s=document.createElement('script');s.src=`https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(KEY)}&libraries=services,clusterer&autoload=false`;
+  s.onload=()=>kakao.maps.load(start);s.onerror=()=>say('지도를 불러오지 못했어요. 아래 목록을 이용해 주세요',0);document.head.append(s)}
+}
+</script>
+</body>
+</html>
