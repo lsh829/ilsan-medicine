@@ -68,6 +68,7 @@ h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
 .btn.p{background:var(--g);border-color:var(--g);color:#fff}
 #next{width:100%;margin-top:14px}
 #none{padding:28px 0;color:var(--sub)}#none .btn{margin-top:12px;color:var(--ink)}
+.note{display:flex;gap:10px;margin-bottom:14px;padding:12px 14px;border-radius:12px;background:#fff6d6;font-size:15px}.note svg{margin-top:1px;color:#8a5a00}body[data-tab=saved] .note{display:none}
 .f{margin-top:22px;font-size:14px;color:var(--sub)}.f p+p{margin-top:6px}.f a{text-decoration:underline}
 
 #guide{padding:calc(24px + env(safe-area-inset-top)) 20px 32px}
@@ -122,6 +123,7 @@ nav{right:auto;width:480px;border-right:1px solid var(--line)}nav [href="#map"]{
 <p id="msg" role="status">지도를 불러오는 중이에요</p></section>
 <main id="sheet"><button id="grab" type="button" aria-label="목록 크게 보기"></button>
 <div class="lh"><h2 id="n" aria-live="polite"></h2><select id="sort" aria-label="정렬"><option value="name">이름순</option><option value="near">거리순</option></select></div>
+<p class="note"><svg class="i" width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.500v.1"/></svg><span><b>건강기능식품은 수거함에 넣지 마세요.</b> 비타민, 오메가3, 유산균, 홍삼 등은 종량제봉투에 버려요.</span></p>
 <ul id="list"></ul><button id="next" class="btn" type="button">더 보기</button>
 <div id="none" hidden><p id="nt"></p><button id="reset" class="btn" type="button">조건 모두 지우기</button></div>
 <div class="f"><p>문을 닫았거나 수거를 그만둔 곳이 있을 수 있어요. 가기 전에 전화로 확인하세요.</p><p>거리와 도보 시간은 직선거리로 어림한 값이에요.</p><p>자료: 공공데이터포털 <a href="https://www.data.go.kr/data/15077990/fileData.do" target="_blank" rel="noopener">경기도 고양시_폐의약품 수거함 현황</a> (2026년 8월 5일 기준). 고양시 공식 사이트가 아니에요.</p></div></main>
@@ -129,7 +131,8 @@ nav{right:auto;width:480px;border-right:1px solid var(--line)}nav [href="#map"]{
 <li><svg class="i" width="28" height="28" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m9.2 9.2 5.6 5.6"/></svg><div><h3>알약, 캡슐, 조제약</h3><p>포장을 뜯지 말고 그대로 수거함에 넣어요.</p></div></li>
 <li><svg class="i" width="28" height="28" viewBox="0 0 24 24"><path d="M9 3h6v4H9zM8 7h8l1 4v10H7V11zM7 14h10"/></svg><div><h3>물약, 시럽, 연고</h3><p>새지 않게 뚜껑을 꼭 닫고 용기째 넣어요. 우체통에는 넣지 마세요.</p></div></li>
 <li><svg class="i" width="28" height="28" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg><div><h3>약 봉투</h3><p>이름, 병원 이름 같은 개인정보는 떼거나 지운 뒤 버려요.</p></div></li>
-<li class="no"><svg class="i" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg><div><h3>싱크대와 종량제봉투는 안 돼요</h3><p>약 성분이 하천과 땅으로 흘러 들어갈 수 있어요.</p></div></li></ul>
+<li class="no"><svg class="i" width="28" height="28" viewBox="0 0 24 24"><path d="M7 3h10v4H7zM6 7h12v14H6zM6 11h12M6 17h12"/></svg><div><h3>건강기능식품은 수거 대상이 아니에요</h3><p>비타민, 오메가3, 유산균, 홍삼 등은 종량제봉투에 버려요. 헷갈리면 포장에 '건강기능식품' 표시가 있는지 보세요.</p></div></li>
+<li class="no"><svg class="i" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg><div><h3>약은 싱크대, 종량제봉투에 버리지 마세요</h3><p>약 성분이 하천과 땅으로 흘러 들어갈 수 있어요.</p></div></li></ul>
 <div class="f"><p>약 종류별 방법은 서울시 안내를 참고했어요. 고양시 기준은 조금 다를 수 있으니 수거함에 적힌 안내를 먼저 따라주세요.</p><p>수거함 자료 문의: 고양시 자원순환과 <a href="tel:031-8075-3336">031-8075-3336</a></p></div></section>
 <nav aria-label="메뉴">
 <a href="#home"><svg class="i" width="27" height="27" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>홈</a>
